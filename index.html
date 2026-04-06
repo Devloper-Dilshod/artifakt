@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtiFakt </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Ubuntu:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --mc-font: 'Press Start 2P', cursive;
+            --main-font: 'Ubuntu', sans-serif;
+            --mc-border-light: #8b8b8b;
+            --mc-border-dark: #373737;
+            --mc-btn-bg: #5d5d5d;
+            --mc-btn-hover: #7a7a7a;
+        }
+
+        * {
+            cursor: url('https://cur.cursors-4u.net/games/gam-4/gam385.cur'), auto !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url('https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/DIRT_BLOCK.png');
+            background-color: #4b3621;
+            background-size: 64px;
+            image-rendering: pixelated;
+            font-family: var(--main-font);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .dirt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.95) 100%);
+            z-index: -1;
+        }
+
+        /* Minecraft UI Panel */
+        .mc-panel {
+            background: rgba(16, 16, 16, 0.95);
+            border: 4px solid #000;
+            position: relative;
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.6);
+            margin-bottom: 2.5rem;
+        }
+
+        .mc-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 4px solid var(--mc-border-light);
+            border-bottom-color: var(--mc-border-dark);
+            border-right-color: var(--mc-border-dark);
+            pointer-events: none;
+        }
+
+        /* Minecraft Button */
+        .mc-button {
+            background: var(--mc-btn-bg);
+            border: 3px solid #000;
+            border-top-color: var(--mc-border-light);
+            border-left-color: var(--mc-border-light);
+            border-bottom-color: var(--mc-border-dark);
+            border-right-color: var(--mc-border-dark);
+            color: #e0e0e0;
+            padding: 14px 10px;
+            font-family: var(--mc-font);
+            font-size: 9px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.1s;
+            position: relative;
+            box-shadow: 0 4px 0 #000;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .mc-button {
+                font-size: 10px;
+                padding: 12px 20px;
+            }
+        }
+
+        .mc-button:hover {
+            background: var(--mc-btn-hover);
+            color: #ffff55;
+        }
+
+        .mc-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #000;
+            border-top-color: var(--mc-border-dark);
+            border-left-color: var(--mc-border-dark);
+            border-bottom-color: var(--mc-border-light);
+            border-right-color: var(--mc-border-light);
+        }
+
+        /* Profile & Badge */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border: 4px solid #000;
+            outline: 4px solid #fff;
+            image-rendering: auto;
+        }
+
+        .verified-badge {
+            background: #1d9bf0;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            margin-left: 8px;
+            vertical-align: middle;
+            border: 2px solid #000;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Stats */
+        .mc-stat {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #444;
+            padding: 15px 5px;
+        }
+
+        .mc-stat-value {
+            font-family: var(--mc-font);
+            font-size: 12px;
+            color: #55FF55;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .mc-stat-label {
+            font-family: var(--mc-font);
+            font-size: 7px;
+            color: #aaa;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Advancement Style */
+        .adv-card {
+            background: #212121;
+            border: 2px solid #000;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .adv-icon {
+            min-width: 44px;
+            height: 44px;
+            background: #333;
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .text-mc {
+            font-family: var(--mc-font);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dirt-overlay"></div>
+
+    <div class="max-w-3xl mx-auto px-4 py-6 md:py-12">
+        <!-- Header Section -->
+        <header class="mc-panel p-6 md:p-10 text-center fade-in">
+            <div class="mb-6 relative inline-block">
+                <img src="https://yt3.googleusercontent.com/gyZUvYq3rXTHlLtSEMtU56GwCqn29vlRyAXARCrS72R6uMXNWvfeHGYIFMf2xu-KMimwBwymQHQ=s120-c-k-c0x00ffffff-no-rj"
+                    alt="ArtiFakt" class="profile-img mx-auto">
+                <div
+                    class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-red-600 px-3 py-1 border-2 border-black text-mc text-[8px] whitespace-nowrap">
+                    2026 STATUS: ACTIVE
+                </div>
+            </div>
+
+            <h1 class="text-xl md:text-3xl font-bold mb-6 text-mc flex items-center justify-center flex-wrap gap-2"
+                style="text-shadow: 3px 3px 0 #000;">
+                ArtiFakt <span class="verified-badge" title="Tasdiqlangan"><i class="fas fa-check"></i></span>
+            </h1>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+                <div class="mc-stat">
+                    <span class="mc-stat-value">1.2M+</span>
+                    <span class="mc-stat-label">OBUNACHI</span>
+                </div>
+                <div class="mc-stat">
+                    <span class="mc-stat-value">400M+</span>
+                    <span class="mc-stat-label">KO'RISH</span>
+                </div>
+                <div class="mc-stat">
+                    <span class="mc-stat-value">№1</span>
+                    <span class="mc-stat-label">DARAJA</span>
+                </div>
+                <div class="mc-stat">
+                    <span class="mc-stat-value">UZBEKISTAN</span>
+                    <span class="mc-stat-label">HUDUD</span>
+                </div>
+            </div>
+
+            <!-- Social Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="https://youtube.com/@artifacthhsh" target="_blank" class="mc-button">
+                    <i class="fab fa-youtube text-red-500"></i> YOUTUBE KANAL
+                </a>
+                <a href="https://t.me/Artifacthh" target="_blank" class="mc-button">
+                    <i class="fab fa-telegram"></i> TELEGRAM KANAL
+                </a>
+                <a href="https://instagram.com/mansurov_hh" target="_blank" class="mc-button">
+                    <i class="fab fa-instagram text-pink-500"></i> INSTAGRAM
+                </a>
+                <a href="https://t.me/Mansurov_Husan" target="_blank" class="mc-button">
+                    <i class="fas fa-comment-dots"></i> BOG'LANISH
+                </a>
+            </div>
+        </header>
+
+        <!-- Achievements Section -->
+        <section class="mc-panel p-6 fade-in">
+            <h2 class="text-mc text-[11px] mb-6 text-center text-yellow-500">ERISHILGAN YUTUQLAR</h2>
+
+            <div class="space-y-3">
+                <div class="adv-card border-l-4 border-l-gray-400">
+                    <div class="adv-icon"><i class="fas fa-award text-gray-400"></i></div>
+                    <div>
+                        <p class="text-mc text-[8px] text-blue-300">Kumush Tugma</p>
+                        <p class="text-[10px] text-gray-400 mt-1">100,000 obunachi marrasi zabt etilgan.</p>
+                    </div>
+                </div>
+                <div class="adv-card border-l-4 border-l-yellow-500">
+                    <div class="adv-icon"><i class="fas fa-crown text-yellow-500"></i></div>
+                    <div>
+                        <p class="text-mc text-[8px] text-yellow-500">Oltin Tugma</p>
+                        <p class="text-[10px] text-gray-400 mt-1">1,000,000 obunachi - Minecraft Bo'yicha O'zbekiston
+                            rekordi!</p>
+                    </div>
+                </div>
+                <div class="adv-card border-l-4 border-l-blue-400 opacity-50">
+                    <div class="adv-icon"><i class="fas fa-gem text-blue-400"></i></div>
+                    <div>
+                        <p class="text-mc text-[8px] text-gray-500">Olmos Tugma</p>
+                        <p class="text-[10px] text-gray-600 italic mt-1">Hozirda 12% bajarildi. Maqsad: 10M</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Server Panel -->
+        <section class="mc-panel p-6 fade-in">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+                <h2 class="text-mc text-[10px]">RASMIY SERVERIMIZ</h2>
+                <div class="bg-black/60 px-3 py-1 border-2 border-green-500 text-green-500 text-[8px] text-mc">
+                    <i class="fas fa-circle mr-1 animate-pulse"></i> SERVER ONLINE
+                </div>
+            </div>
+
+            <div class="bg-[#000] p-6 border-2 border-dashed border-[#444] text-center mb-6 hover:border-green-500 transition-colors cursor-pointer"
+                onclick="copyIP()">
+                <p class="text-[8px] text-mc text-gray-500 mb-3 uppercase">IP MANZIL (NUSXALASH UCHUN BOSING)</p>
+                <p class="text-xl md:text-3xl font-bold tracking-widest text-green-400 font-mono">MC.ARTICRAFT.UZ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-black/40 p-4 border border-white/5">
+                    <h3 class="text-mc text-[8px] mb-3 text-blue-300 underline">KOMPYUTERDA KIRISH</h3>
+                    <ul class="text-[10px] space-y-2 text-gray-300">
+                        <li>• Versiya: 1.16.5 - 1.20.x</li>
+                        <li>• IP: mc.articraft.uz</li>
+                        <li>• Java Edition</li>
+                    </ul>
+                </div>
+                <div class="bg-black/40 p-4 border border-white/5">
+                    <h3 class="text-mc text-[8px] mb-3 text-yellow-500 underline">TELEFONDA KIRISH</h3>
+                    <ul class="text-[10px] space-y-2 text-gray-300">
+                        <li>• Oxirgi versiyalar</li>
+                        <li>• Port: 19132 (Standart)</li>
+                        <li>• Bedrock Edition</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8">
+            <div class="mb-4">
+                <a href="https://t.me/dilshod_sayfiddinov" target="_blank"
+                    class="text-mc text-[8px] text-gray-500 hover:text-white transition-all uppercase">
+                    SAYT MUALLIFI: DILSHOD_SAYFIDDINOV
+                </a>
+            </div>
+            <p class="text-[9px] text-gray-600 font-mono italic">
+                &copy; 2026 ArtiFakt Universe. Barcha bloklar himoyalangan.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="toast"
+        class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-[#212121] border-4 border-black text-white px-6 py-4 opacity-0 transition-all duration-300 z-50">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-check text-green-500"></i>
+            <span class="text-mc text-[8px]">IP NUSXALANDI!</span>
+        </div>
+        <div class="absolute top-0 left-0 right-0 h-1 bg-white/10"></div>
+    </div>
+
+    <script>
+        function copyIP() {
+            const ip = "mc.articraft.uz";
+            const el = document.createElement('textarea');
+            el.value = ip;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            toast.style.bottom = '20px';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.bottom = '10px';
+            }, 2000);
+        }
+
+        // Animation triggers
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>
